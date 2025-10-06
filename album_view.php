@@ -1,14 +1,14 @@
 <?php
-session_start();
-require_once 'config/database.php';
+include 'includes/db_connect_and_session.php';
 
+// Redirect if user name is not set
 if (!isset($_SESSION['user_name'])) {
     header('Location: index.php');
     exit();
 }
 
 $album_id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
-if ($album_id <= 0 && $album_id !== -1) { // -1 is for the special "no album" stream
+if ($album_id === 0) {
     header('Location: albums.php');
     exit();
 }
@@ -33,44 +33,31 @@ if ($album_id !== -1) {
     $album_description = $album['description'];
 }
 $conn->close();
+
+$page_title = htmlspecialchars($album_name);
+include 'includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo htmlspecialchars($album_name); ?> - Foto/Video App</title>
-    <link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
 
-    <header>
-        <h1><a href="index.php" style="text-decoration: none; color: inherit;">Foto/Video App</a></h1>
-        <div class="user-info">
-            <span>Hallo, <?php echo htmlspecialchars($_SESSION['user_name']); ?>!</span>
-            <a href="albums.php" class="nav-link">Zurück zur Albenübersicht</a>
-        </div>
-    </header>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1><?php echo htmlspecialchars($album_name); ?></h1>
+        <?php if (!empty($album_description)): ?>
+            <p class="lead text-muted"><?php echo htmlspecialchars($album_description); ?></p>
+        <?php endif; ?>
+    </div>
+    <a href="albums.php" class="btn btn-outline-secondary">Zurück zur Albenübersicht</a>
+</div>
 
-    <main>
-        <div class="stream-container" data-album-id="<?php echo $album_id; ?>">
-            <h2><?php echo htmlspecialchars($album_name); ?></h2>
-            <?php if (!empty($album_description)): ?>
-                <p><?php echo htmlspecialchars($album_description); ?></p>
-            <?php endif; ?>
-            <div id="media-stream">
-                <p>Lade Medien...</p>
-            </div>
-            <div class="load-more-container">
-                <button id="load-more-btn" style="display: none;">Mehr laden</button>
-            </div>
-        </div>
-    </main>
 
-    <footer>
-        <p>&copy; <?php echo date("Y"); ?> Foto/Video App</p>
-    </footer>
+<div class="stream-container" data-album-id="<?php echo $album_id; ?>">
+    <div id="media-stream" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+        <!-- Media items will be loaded here via JS -->
+        <p>Lade Medien...</p>
+    </div>
+    <div class="text-center mt-4">
+        <button id="load-more-btn" class="btn btn-outline-primary" style="display: none;">Mehr laden</button>
+    </div>
+</div>
 
-    <script src="assets/js/main.js"></script>
-</body>
-</html>
+
+<?php include 'includes/footer.php'; ?>

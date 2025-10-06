@@ -1,7 +1,6 @@
 <?php
-session_start();
-require_once 'config/database.php';
-require_once 'includes/functions.php';
+$page_title = 'Alben verwalten';
+include 'includes/header.php';
 
 // Redirect if user name is not set
 if (!isset($_SESSION['user_name'])) {
@@ -25,11 +24,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 header("Location: albums.php?created=success");
                 exit();
             } else {
-                $feedback = ['type' => 'error', 'message' => 'Fehler beim Erstellen des Albums: ' . $stmt->error];
+                $feedback = ['type' => 'danger', 'message' => 'Fehler beim Erstellen des Albums: ' . $stmt->error];
             }
             $stmt->close();
         } else {
-            $feedback = ['type' => 'error', 'message' => 'Albumname darf nicht leer sein.'];
+            $feedback = ['type' => 'warning', 'message' => 'Albumname darf nicht leer sein.'];
         }
     }
 }
@@ -38,7 +37,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 if (isset($_GET['created']) && $_GET['created'] === 'success') {
     $feedback = ['type' => 'success', 'message' => 'Album erfolgreich erstellt.'];
 }
-
 
 // Fetch all albums to display
 $albums = [];
@@ -50,78 +48,69 @@ if ($result) {
 }
 $conn->close();
 ?>
-<!DOCTYPE html>
-<html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alben verwalten - Foto/Video App</title>
-    <link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
 
-    <header>
-        <h1><a href="index.php" style="text-decoration: none; color: inherit;">Foto/Video App</a></h1>
-        <div class="user-info">
-            <span>Hallo, <?php echo htmlspecialchars($_SESSION['user_name']); ?>!</span>
-            <a href="logout.php">Namen ändern</a>
-        </div>
-    </header>
+<h1 class="mb-4">Alben verwalten</h1>
 
-    <main>
-        <div class="album-management">
-            <h2>Alben verwalten</h2>
+<?php if (!empty($feedback)): ?>
+    <div class="alert alert-<?php echo $feedback['type']; ?>" role="alert">
+        <?php echo $feedback['message']; ?>
+    </div>
+<?php endif; ?>
 
-            <?php if (!empty($feedback)): ?>
-                <div class="feedback <?php echo $feedback['type']; ?>">
-                    <?php echo $feedback['message']; ?>
-                </div>
-            <?php endif; ?>
-
-            <!-- Create New Album Form -->
-            <div class="create-album-form">
+<div class="row">
+    <!-- Create New Album Form -->
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
                 <h3>Neues Album erstellen</h3>
+            </div>
+            <div class="card-body">
                 <form action="albums.php" method="post">
-                    <input type="text" name="album_name" placeholder="Name des Albums" required>
-                    <textarea name="album_description" placeholder="Beschreibung (optional)"></textarea>
-                    <button type="submit" name="create_album">Album erstellen</button>
+                    <div class="mb-3">
+                        <label for="album_name" class="form-label">Name des Albums</label>
+                        <input type="text" id="album_name" name="album_name" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="album_description" class="form-label">Beschreibung</label>
+                        <textarea id="album_description" name="album_description" class="form-control" rows="3"></textarea>
+                    </div>
+                    <button type="submit" name="create_album" class="btn btn-primary">Album erstellen</button>
                 </form>
             </div>
+        </div>
+    </div>
 
-            <!-- List of Existing Albums -->
-            <div class="album-list">
+    <!-- List of Existing Albums -->
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
                 <h3>Vorhandene Alben</h3>
-                <ul>
-                    <li>
-                        <a href="album_view.php?id=-1" class="album-link">
-                            <div>
-                                <strong>Allgemeiner Stream</strong>
-                                <p>Medien, die keinem Album zugewiesen sind.</p>
+            </div>
+            <div class="list-group list-group-flush">
+                 <a href="album_view.php?id=-1" class="list-group-item list-group-item-action">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1">Allgemeiner Stream</h5>
+                    </div>
+                    <p class="mb-1">Medien, die keinem Album zugewiesen sind.</p>
+                </a>
+                <?php if (empty($albums)): ?>
+                    <div class="list-group-item">
+                        <p class="mb-0 text-muted">Noch keine benutzerdefinierten Alben erstellt.</p>
+                    </div>
+                <?php else: ?>
+                    <?php foreach ($albums as $album): ?>
+                        <a href="album_view.php?id=<?php echo $album['id']; ?>" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h5 class="mb-1"><?php echo htmlspecialchars($album['name']); ?></h5>
+                                <small class="text-muted"><?php echo date('d.m.Y', strtotime($album['created_at'])); ?></small>
                             </div>
+                            <p class="mb-1"><?php echo htmlspecialchars($album['description']); ?></p>
                         </a>
-                    </li>
-                    <?php if (empty($albums)): ?>
-                        <p>Noch keine benutzerdefinierten Alben erstellt.</p>
-                    <?php else: ?>
-                        <?php foreach ($albums as $album): ?>
-                            <li>
-                                <a href="album_view.php?id=<?php echo $album['id']; ?>" class="album-link">
-                                    <div>
-                                        <strong><?php echo htmlspecialchars($album['name']); ?></strong>
-                                        <p><?php echo htmlspecialchars($album['description']); ?></p>
-                                    </div>
-                                </a>
-                            </li>
-                        <?php endforeach; ?>
-                    <?php endif; ?>
-                </ul>
+                    <?php endforeach; ?>
+                <?php endif; ?>
             </div>
         </div>
-    </main>
+    </div>
+</div>
 
-    <footer>
-        <p>&copy; <?php echo date("Y"); ?> Foto/Video App</p>
-    </footer>
-
-</body>
-</html>
+<?php include 'includes/footer.php'; ?>

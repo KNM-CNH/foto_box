@@ -1,80 +1,62 @@
 <?php
-session_start();
-require_once 'config/database.php';
-require_once 'includes/functions.php';
+$page_title = 'Startseite';
+include 'includes/header.php';
 
 // Handle name submission
 if (isset($_POST['name']) && !empty(trim($_POST['name']))) {
     $_SESSION['user_name'] = trim($_POST['name']);
-    // To prevent form resubmission
-    header("Location: " . $_SERVER['PHP_SELF']);
+    header("Location: index.php");
     exit();
 }
-
-$user_name = isset($_SESSION['user_name']) ? $_SESSION['user_name'] : null;
-
 ?>
-<!DOCTYPE html>
-<html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Foto/Video Upload App</title>
-    <link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
 
-    <header>
-        <h1>Foto/Video Upload App</h1>
-        <div class="user-info">
-            <?php if ($user_name): ?>
-                <span>Hallo, <?php echo htmlspecialchars($user_name); ?>!</span>
-                <a href="albums.php" class="nav-link">Alben verwalten</a>
-                <a href="logout.php" class="nav-link">Namen ändern</a>
-            <?php endif; ?>
-        </div>
-    </header>
-
-    <main>
-        <?php if (!$user_name): ?>
-            <div class="name-prompt">
-                <h2>Bitte gib deinen Namen ein</h2>
-                <form action="index.php" method="post">
-                    <input type="text" name="name" placeholder="Dein Name" required>
-                    <button type="submit">Speichern</button>
-                </form>
-            </div>
-        <?php else: ?>
-            <div class="upload-container">
-                <h2>Medien hochladen</h2>
-                <div id="drop-area">
-                    <form class="upload-form" action="upload.php" method="post" enctype="multipart/form-data">
-                        <p>Dateien hierher ziehen oder klicken, um sie auszuwählen.</p>
-                        <input type="file" id="file-input" name="media[]" multiple>
+<?php if (!$user_name): ?>
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card mt-5">
+                <div class="card-body text-center">
+                    <h2 class="card-title">Bitte gib deinen Namen ein</h2>
+                    <p class="card-text text-muted">Dieser Name wird für deine Uploads verwendet.</p>
+                    <form action="index.php" method="post" class="p-3">
+                        <div class="mb-3">
+                            <input type="text" name="name" class="form-control form-control-lg" placeholder="Dein Name" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg">Speichern</button>
                     </form>
-                    <div id="progress-bar-container" style="display: none;">
-                        <div id="progress-bar"></div>
-                    </div>
                 </div>
             </div>
-
-            <div class="stream-container">
-                <h2>Globaler Stream</h2>
-                <div id="media-stream">
-                    <!-- Media items will be loaded here via PHP/JS -->
-                    <p>Lade Medien...</p>
-                </div>
-                <div class="load-more-container">
-                    <button id="load-more-btn" style="display: none;">Mehr laden</button>
+        </div>
+    </div>
+<?php else: ?>
+    <!-- Upload Section -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h2 class="h5 mb-0">Medien hochladen</h2>
+        </div>
+        <div class="card-body">
+            <div id="drop-area" class="text-center p-5 border-2 border-dashed rounded">
+                <p class="mb-0">Dateien hierher ziehen oder klicken, um sie auszuwählen.</p>
+                <input type="file" id="file-input" name="media[]" multiple class="d-none">
+            </div>
+            <div id="progress-bar-container" class="mt-3" style="display: none;">
+                <div class="progress">
+                    <div id="progress-bar" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">0%</div>
                 </div>
             </div>
-        <?php endif; ?>
-    </main>
+        </div>
+    </div>
 
-    <footer>
-        <p>&copy; <?php echo date("Y"); ?> Foto/Video App</p>
-    </footer>
+    <!-- Stream Section -->
+    <div class="stream-container" data-album-id="">
+        <h2 class="mb-4">Globaler Stream</h2>
+        <div id="media-stream" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+            <!-- Media items will be loaded here via JS -->
+            <p>Lade Medien...</p>
+        </div>
+        <div class="text-center mt-4">
+            <button id="load-more-btn" class="btn btn-outline-primary" style="display: none;">Mehr laden</button>
+        </div>
+    </div>
+<?php endif; ?>
 
-    <script src="assets/js/main.js"></script>
-</body>
-</html>
+<?php include 'includes/footer.php'; ?>
