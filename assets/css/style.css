@@ -1,0 +1,334 @@
+/* General Body & Layout */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f4f4;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+header, main, footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #ddd;
+    background-color: #fff;
+    padding: 10px 20px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.5em;
+}
+
+.user-info span {
+    margin-right: 10px;
+}
+
+.user-info a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+main {
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px;
+    background-color: #fff;
+    border-top: 1px solid #eee;
+}
+
+/* Name Prompt Form */
+.name-prompt {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    text-align: center;
+    max-width: 500px;
+    margin: 40px auto;
+}
+
+.name-prompt input[type="text"] {
+    width: 80%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.name-prompt button {
+    padding: 12px 25px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+.name-prompt button:hover {
+    background-color: #0056b3;
+}
+
+/* Upload Container */
+.upload-container {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 40px;
+}
+
+#drop-area {
+    border: 2px dashed #007bff;
+    border-radius: 8px;
+    padding: 40px;
+    text-align: center;
+    color: #666;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+#drop-area.highlight {
+    background-color: #e9f5ff;
+    border-color: #0056b3;
+}
+
+#drop-area p {
+    margin: 0;
+    font-size: 1.1em;
+}
+
+.upload-form input[type="file"] {
+    display: none;
+}
+
+/* Progress Bar */
+#progress-bar-container {
+    width: 100%;
+    background-color: #e0e0e0;
+    border-radius: 4px;
+    margin-top: 20px;
+}
+
+#progress-bar {
+    width: 0%;
+    height: 20px;
+    background-color: #4caf50;
+    border-radius: 4px;
+    text-align: center;
+    line-height: 20px;
+    color: white;
+}
+
+/* Media Stream */
+.stream-container {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Album Management */
+.album-management {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.create-album-form, .album-list {
+    margin-bottom: 30px;
+}
+
+.create-album-form h3, .album-list h3 {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.create-album-form input[type="text"],
+.create-album-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Important for 100% width */
+}
+
+.create-album-form textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.create-album-form button {
+    padding: 10px 20px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.create-album-form button:hover {
+    background-color: #218838;
+}
+
+.album-list ul {
+    list-style: none;
+    padding: 0;
+}
+
+.album-list li {
+    background-color: #f9f9f9;
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.album-list li p {
+    margin: 5px 0 0;
+    color: #666;
+    font-size: 0.9em;
+}
+
+.album-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    transition: background-color 0.2s;
+}
+
+.album-link:hover {
+    background-color: #f0f0f0;
+}
+
+.feedback {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    color: #fff;
+}
+
+.feedback.success {
+    background-color: #28a745;
+}
+
+.feedback.error {
+    background-color: #dc3545;
+}
+
+#media-stream {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.media-item {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #f9f9f9;
+}
+
+.media-item img, .media-item video {
+    width: 100%;
+    height: 200px; /* Fixed height for uniform grid */
+    object-fit: cover; /* Cover the area, cropping if needed */
+    display: block;
+    background-color: #e0e0e0;
+}
+
+.media-info {
+    position: relative;
+    padding: 10px;
+    padding-right: 50px; /* Make space for controls */
+}
+
+.media-info p {
+    margin: 0 0 5px 0;
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.media-info span {
+    font-size: 0.85em;
+    color: #666;
+}
+
+.media-controls {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    gap: 5px;
+}
+
+.control-btn {
+    display: inline-block;
+    padding: 4px 8px;
+    text-decoration: none;
+    background-color: #e9ecef;
+    color: #495057;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    font-size: 1.1em;
+    line-height: 1;
+}
+
+.control-btn:hover {
+    background-color: #007bff;
+    color: #fff;
+    border-color: #0056b3;
+}
+
+.report-btn {
+    background-color: #f8f9fa;
+}
+
+.report-btn:hover {
+    background-color: #dc3545;
+    color: #fff;
+    border-color: #bd2130;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #media-stream {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    #media-stream {
+        grid-template-columns: 1fr;
+    }
+
+    .name-prompt input[type="text"] {
+        width: 100%;
+    }
+}
